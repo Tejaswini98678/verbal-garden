@@ -1,0 +1,757 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Herbal Garden - AYUSH Medicinal Plants</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Authentication Pages -->
+    <div class="auth-container" id="authContainer">
+        <!-- Sign In Page -->
+        <div class="auth-page active" id="signInPage">
+            <div class="auth-background">
+                <div class="auth-decorations">
+                    <div class="decoration tree">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="decoration leaf leaf-1">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="decoration leaf leaf-2">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="decoration flower flower-1">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration flower flower-2">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration flower flower-3">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration sun">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+                <div class="auth-quote">
+                    <p>"In every walk with nature, one receives far more than they seek."</p>
+                    <span>- John Muir</span>
+                </div>
+            </div>
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h1>Virtual Herbal Garden</h1>
+                    <p>Welcome back to your sanctuary of healing</p>
+                    <div class="auth-buttons">
+                        <button class="auth-btn active" id="signInBtn">Sign In</button>
+                        <button class="auth-btn" id="signUpBtn">Sign Up</button>
+                    </div>
+                </div>
+                <div class="auth-form">
+                    <div class="form-header">
+                        <i class="fas fa-leaf"></i>
+                        <h2>Welcome Back</h2>
+                        <p>Enter your sanctuary of healing knowledge</p>
+                    </div>
+                    <form id="signInForm">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signInEmail" placeholder="your.email@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signInPassword" placeholder="Enter your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('signInPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-sign-in-alt"></i>
+                            Enter your Garden
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <a href="#" onclick="showForgotPassword()">Forgot your password?</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sign Up Page -->
+        <div class="auth-page" id="signUpPage">
+            <div class="auth-background">
+                <div class="auth-decorations">
+                    <div class="decoration tree">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="decoration leaf leaf-1">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="decoration leaf leaf-2">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="decoration flower flower-1">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration flower flower-2">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration flower flower-3">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <div class="decoration sun">
+                        <i class="fas fa-sun"></i>
+                    </div>
+                </div>
+                <div class="auth-quote">
+                    <p>"In every walk with nature, one receives far more than they seek."</p>
+                    <span>- John Muir</span>
+                </div>
+            </div>
+            <div class="auth-form-container">
+                <div class="auth-header">
+                    <div class="auth-logo">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h1>Virtual Herbal Garden</h1>
+                    <p>Begin your journey into ancient wisdom</p>
+                    <div class="auth-buttons">
+                        <button class="auth-btn" id="signInBtn2">Sign In</button>
+                        <button class="auth-btn active" id="signUpBtn2">Sign Up</button>
+                    </div>
+                </div>
+                <div class="auth-form">
+                    <div class="form-header">
+                        <i class="fas fa-seedling"></i>
+                        <h2>Join Our Garden</h2>
+                        <p>Begin your journey into ancient wisdom</p>
+                    </div>
+                    <form id="signUpForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-user"></i>
+                                <input type="text" id="signUpName" placeholder="Your full name" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="signUpEmail" placeholder="your.email@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="signUpPassword" placeholder="Create a secure password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('signUpPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Confirm Password</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-lock"></i>
+                                <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <label for="agreeTerms">
+                                I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                            </label>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-leaf"></i>
+                            Plant your Garden
+                        </button>
+                    </form>
+                    <div class="auth-footer">
+                        <p><i class="fas fa-users"></i> Welcome! Join thousands of herbal knowledge seekers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forgot Password Modal -->
+        <div class="modal" id="forgotPasswordModal">
+            <div class="modal-content forgot-password-modal">
+                <span class="close" onclick="hideForgotPassword()">&times;</span>
+                <div class="modal-body">
+                    <div class="form-header">
+                        <i class="fas fa-key"></i>
+                        <h2>Reset Your Password</h2>
+                        <p>Enter your email address and we'll send you a link to reset your password</p>
+                    </div>
+                    <form id="forgotPasswordForm">
+                        <div class="form-group">
+                            <label>Email Address</label>
+                            <div class="input-wrapper">
+                                <i class="fas fa-envelope"></i>
+                                <input type="email" id="resetEmail" placeholder="your.email@example.com" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="submit-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Reset Link
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application (Hidden initially) -->
+    <div class="main-app" id="mainApp" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="logo">
+                    <div class="logo-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>Virtual Herbal Garden</h1>
+                        <p>AYUSH Medicinal Plants</p>
+                    </div>
+                </div>
+                <nav class="nav">
+                    <a href="#" class="nav-item active" data-page="plant-gallery">
+                        <i class="fas fa-search"></i>
+                        Plant Gallery
+                    </a>
+                    <a href="#" class="nav-item" data-page="virtual-tours">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Virtual Tours
+                    </a>
+                    <a href="#" class="nav-item" data-page="my-garden">
+                        <i class="fas fa-heart"></i>
+                        My Garden
+                        <span class="garden-count">0</span>
+                    </a>
+                </nav>
+                <div class="header-actions">
+                    <div class="user-menu">
+                        <button class="user-btn" onclick="toggleUserMenu()">
+                            <i class="fas fa-user-circle"></i>
+                            <span id="userNameDisplay">User</span>
+                            <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="user-dropdown" id="userDropdown">
+                            <a href="#" onclick="showProfile()">
+                                <i class="fas fa-user"></i>
+                                Profile
+                            </a>
+                            <a href="#" onclick="showSettings()">
+                                <i class="fas fa-cog"></i>
+                                Settings
+                            </a>
+                            <hr>
+                            <a href="#" onclick="signOut()">
+                                <i class="fas fa-sign-out-alt"></i>
+                                Sign Out
+                            </a>
+                        </div>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle">
+                        <i class="fas fa-moon"></i>
+                    </button>
+                    <button class="share-btn">
+                        <i class="fas fa-share-alt"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Profile Page -->
+            <div class="page hidden" id="profile-page">
+                <!-- Profile content will be rendered by JavaScript -->
+            </div>
+
+            <!-- Plant Gallery Page -->
+            <div class="page" id="plant-gallery-page">
+                <!-- Hero Section -->
+                <section class="hero">
+                    <div class="container">
+                        <div class="hero-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <h1 class="hero-title">Welcome to the Virtual Herbal Garden</h1>
+                        <p class="hero-description">
+                            Explore the rich heritage of AYUSH medicinal plants through an immersive digital
+                            experience. Discover traditional healing knowledge, learn about cultivation, and build
+                            your personal herbal garden.
+                        </p>
+                    </div>
+                </section>
+
+                <!-- Search & Filter Section -->
+                <section class="search-section">
+                    <div class="container">
+                        <div class="search-header">
+                            <i class="fas fa-filter"></i>
+                            <h2>Search & Filter Plants</h2>
+                        </div>
+                        <div class="search-container">
+                            <div class="search-input-wrapper">
+                                <i class="fas fa-search"></i>
+                                <input type="text" id="searchInput" placeholder="Search plants by name, botanical name, or uses...">
+                            </div>
+                        </div>
+                        <div class="filter-row">
+                            <div class="filter-group">
+                                <label>AYUSH Category</label>
+                                <select id="categoryFilter">
+                                    <option value="">All Categories</option>
+                                    <option value="ayurveda">Ayurveda</option>
+                                    <option value="unani">Unani</option>
+                                    <option value="siddha">Siddha</option>
+                                    <option value="homeopathy">Homeopathy</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Region</label>
+                                <select id="regionFilter">
+                                    <option value="">All Regions</option>
+                                    <option value="himalayan">Himalayan</option>
+                                    <option value="western-ghats">Western Ghats</option>
+                                    <option value="eastern-ghats">Eastern Ghats</option>
+                                    <option value="plains">Plains</option>
+                                    <option value="coastal">Coastal</option>
+                                    <option value="desert">Desert</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label>Medicinal Use</label>
+                                <select id="useFilter">
+                                    <option value="">All Uses</option>
+                                    <option value="digestive">Digestive</option>
+                                    <option value="respiratory">Respiratory</option>
+                                    <option value="skin-care">Skin Care</option>
+                                    <option value="stress-anxiety">Stress & Anxiety</option>
+                                    <option value="anti-inflammatory">Anti-inflammatory</option>
+                                    <option value="immune-support">Immune Support</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Plants Grid Section -->
+                <section class="plants-section">
+                    <div class="container">
+                        <div class="section-header">
+                            <h2>Medicinal Plants (<span id="plantCount">15</span>)</h2>
+                            <div class="section-meta">
+                                <span><span id="totalPlants">15</span> total plants</span>
+                                <span>4 AYUSH categories</span>
+                            </div>
+                        </div>
+                        <div class="plants-grid" id="plantsGrid">
+                            <!-- Plant cards will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Virtual Tours Page -->
+            <div class="page hidden" id="virtual-tours-page">
+                <section class="tours-section">
+                    <div class="container">
+                        <div class="tours-header">
+                            <h1 class="tours-title">Virtual Garden Tours</h1>
+                            <p class="tours-description">Take guided tours through themed collections of medicinal plants</p>
+                        </div>
+
+                        <div class="tours-grid">
+                            <div class="tours-grid">
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Digestive Health Garden</h3>
+            <div class="tour-meta">
+                <span class="tour-category digestive">Digestive Wellness</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 25 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Explore plants that support digestive wellness and gut health</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 6 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('digestive')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Immunity Boosting Herbs</h3>
+            <div class="tour-meta">
+                <span class="tour-category immune">Immune Support</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 30 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Discover powerful plants that strengthen the immune system</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 8 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('immunity')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Stress & Anxiety Relief</h3>
+            <div class="tour-meta">
+                <span class="tour-category mental">Mental Wellness</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 20 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Learn about adaptogenic herbs for mental wellness</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 6 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('stress')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Natural Skincare Garden</h3>
+            <div class="tour-meta">
+                <span class="tour-category skincare">Skin Health</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 25 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Plants for healthy, glowing skin and healing</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 6 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('skincare')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Respiratory Health</h3>
+            <div class="tour-meta">
+                <span class="tour-category respiratory">Breathing Support</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 20 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Herbs that support respiratory function and clear airways</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 4 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('respiratory')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Brain & Memory Boost</h3>
+            <div class="tour-meta">
+                <span class="tour-category cognitive">Cognitive Enhancement</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 25 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Enhance memory, focus, and mental clarity naturally</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 4 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('cognitive')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Heart Health Garden</h3>
+            <div class="tour-meta">
+                <span class="tour-category cardiovascular">Cardiovascular</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 20 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Plants that support heart health and circulation</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 4 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('cardiovascular')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Women's Wellness</h3>
+            <div class="tour-meta">
+                <span class="tour-category womens">Female Health</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 20 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Herbs specifically beneficial for women's health</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 4 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('womens_health')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Anti-Aging & Vitality</h3>
+            <div class="tour-meta">
+                <span class="tour-category antiaging">Longevity</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 25 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Powerful antioxidants and rejuvenating herbs</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 5 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('antiaging')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+
+    <div class="tour-card">
+        <div class="tour-header">
+            <h3>Natural Pain Relief</h3>
+            <div class="tour-meta">
+                <span class="tour-category pain">Pain Management</span>
+                <span class="tour-duration"><i class="fas fa-clock"></i> 20 minutes</span>
+            </div>
+        </div>
+        <p class="tour-description">Herbs with analgesic and anti-inflammatory properties</p>
+        <div class="tour-info">
+            <span class="plant-count"><i class="fas fa-leaf"></i> 5 plants included</span>
+        </div>
+        <button class="tour-btn" onclick="startTour('pain_relief')">
+            <i class="fas fa-play"></i>
+            Start Tour
+        </button>
+    </div>
+</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Profile Page -->
+            <div class="page hidden" id="profile-page">
+                <section class="profile-section">
+                    <div class="container">
+                        <div class="profile-container">
+                            <div class="profile-header">
+                                <div class="profile-avatar">
+                                    <span class="avatar-letter">W</span>
+                                </div>
+                                <div class="profile-info">
+                                    <h2>wertgh</h2>
+                                    <p class="email"><i class="fas fa-envelope"></i> yogeshd19p@gmail.com</p>
+                                    <p class="member-since"><i class="fas fa-calendar"></i> Member since November 2025</p>
+                                </div>
+                                <div class="profile-actions">
+                                    <button class="btn-edit"><i class="fas fa-edit"></i> Edit</button>
+                                    <button class="btn-signout"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+                                </div>
+                            </div>
+
+                            <div class="stats-grid">
+                                <div class="stat-card">
+                                    <i class="fas fa-leaf"></i>
+                                    <h3>0</h3>
+                                    <p>Bookmarked Plants</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-route"></i>
+                                    <h3>0</h3>
+                                    <p>Tours Completed</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-seedling"></i>
+                                    <h3>0%</h3>
+                                    <p>Garden Progress</p>
+                                </div>
+                                <div class="stat-card">
+                                    <i class="fas fa-map-signs"></i>
+                                    <h3>0%</h3>
+                                    <p>Tour Progress</p>
+                                </div>
+                            </div>
+
+                            <div class="achievements-section">
+                                <h3><i class="fas fa-trophy"></i> Achievements</h3>
+                                <p class="section-desc">Your progress in the Virtual Herbal Garden</p>
+                                
+                                <div class="achievements-grid">
+                                    <div class="achievement-column">
+                                        <h4>Plant Collection</h4>
+                                        <div class="achievement-item">
+                                            <span class="status not-yet">Not yet</span>
+                                            <span>First Plant Bookmarked</span>
+                                        </div>
+                                        <div class="achievement-item">
+                                            <span class="progress">0/5</span>
+                                            <span>Herbal Enthusiast (5 plants)</span>
+                                        </div>
+                                        <div class="achievement-item">
+                                            <span class="progress">0/6</span>
+                                            <span>Garden Master (All plants)</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="achievement-column">
+                                        <h4>Virtual Tours</h4>
+                                        <div class="achievement-item">
+                                            <span class="status not-yet">Not yet</span>
+                                            <span>First Tour Completed</span>
+                                        </div>
+                                        <div class="achievement-item">
+                                            <span class="progress">0/2</span>
+                                            <span>Tour Explorer (2 tours)</span>
+                                        </div>
+                                        <div class="achievement-item">
+                                            <span class="progress">0/6</span>
+                                            <span>Master Explorer (All tours)</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="account-section">
+                                <div class="account-info">
+                                    <h3><i class="fas fa-user-circle"></i> Account Information</h3>
+                                    <p class="section-desc">Your account details and preferences</p>
+                                    
+                                    <div class="info-grid">
+                                        <div class="personal-info">
+                                            <h4>Personal Information</h4>
+                                            <div class="info-item">
+                                                <span class="label">Full Name:</span>
+                                                <span class="value">wertgh</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="label">Email:</span>
+                                                <span class="value">yogeshd19p@gmail.com</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="label">Member Since:</span>
+                                                <span class="value">November 2025</span>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="activity-summary">
+                                            <h4>Activity Summary</h4>
+                                            <div class="info-item">
+                                                <span class="label">Plants Bookmarked:</span>
+                                                <span class="value">0 of 6</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="label">Tours Completed:</span>
+                                                <span class="value">0 of 6</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="label">Garden Progress:</span>
+                                                <span class="value">0%</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- My Garden Page -->
+            <div class="page hidden" id="my-garden-page">
+                <section class="garden-section">
+                    <div class="container">
+                        <div class="garden-header">
+                            <h1 class="garden-title">My Personal Garden</h1>
+                            <p class="garden-description">Your collection of bookmarked medicinal plants</p>
+                            <button class="export-btn">
+                                <i class="fas fa-download"></i>
+                                Export Collection
+                            </button>
+                        </div>
+
+                        <div class="my-garden-grid" id="myGardenGrid">
+                            <!-- My garden plants will be rendered here -->
+                        </div>
+
+                        <div class="empty-garden" id="emptyGarden">
+                            <div class="empty-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h3>Your garden is empty</h3>
+                            <p>Start adding plants to your personal garden by clicking the heart icon on any plant card.</p>
+                            <button class="browse-plants-btn" onclick="showPage('plant-gallery')">
+                                <i class="fas fa-search"></i>
+                                Browse Plants
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Plant Detail Modal -->
+        <div class="modal" id="plantModal">
+            <div class="modal-content">
+                <span class="close" id="closeModal">&times;</span>
+                <div class="modal-body" id="modalBody">
+                    <!-- Modal content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tour Modal -->
+        <div class="modal" id="tourModal">
+            <div class="modal-content tour-modal-content">
+                <span class="close" id="closeTourModal">&times;</span>
+                <div class="tour-modal-body" id="tourModalBody">
+                    <!-- Tour content will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
